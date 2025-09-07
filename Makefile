@@ -6,7 +6,7 @@
 #    By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/24 19:05:06 by hshimizu          #+#    #+#              #
-#    Updated: 2025/09/08 04:03:25 by hshimizu         ###   ########.fr        #
+#    Updated: 2025/09/08 06:51:32 by hshimizu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,8 @@ NAME 				:= pipex
 NAME_DEV 			:= $(NAME)_dev
 
 SRCS				:= \
-	main.c
+	main.c \
+	pipex.c
 
 OUTDIR				:= .out
 OBJS				:= $(addprefix $(OUTDIR)/, $(SRCS:.c=.o))
