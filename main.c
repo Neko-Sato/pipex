@@ -6,7 +6,7 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 03:44:12 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/09/08 06:52:08 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/09/08 07:01:12 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 static inline int	_var_init(t_var *var, int argc, char *args[], int here_doc)
 {
 	if (argc < 4)
-		return (-1);
+		return (1);
 	var->infile = args[0];
 	var->cmds = (const char **)&args[1];
 	var->size = argc - 2;
