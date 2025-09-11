@@ -6,7 +6,7 @@
 #    By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/24 19:05:06 by hshimizu          #+#    #+#              #
-#    Updated: 2025/09/08 06:51:32 by hshimizu         ###   ########.fr        #
+#    Updated: 2025/09/11 23:44:39 by hshimizu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,13 @@ NAME_DEV 			:= $(NAME)_dev
 
 SRCS				:= \
 	main.c \
-	pipex.c
+	pipex.c \
+	here_doc.c \
+	redirect.c \
+	exec.c \
+	ft_strsignal.c \
+	split_quotes.c \
+
 
 OUTDIR				:= .out
 OBJS				:= $(addprefix $(OUTDIR)/, $(SRCS:.c=.o))
@@ -49,6 +55,8 @@ ifeq ($(UNAME_S),Linux)
 	@$(MAKE) $(NAME) -j $(shell nproc)
 else ifeq ($(UNAME_S),Darwin)
 	@$(MAKE) $(NAME) -j $(shell sysctl -n hw.ncpu)
+else
+	@$(MAKE) $(NAME)
 endif
 
 bonus: all
