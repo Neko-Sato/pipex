@@ -6,7 +6,7 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 06:50:53 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/10/14 02:38:50 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/10/14 02:59:47 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static inline int	_wait(pid_t pid)
 		return (WEXITSTATUS(stat));
 	else if (WIFSIGNALED(stat))
 	{
-		ft_dprintf(STDERR_FILENO, "%s\n", ft_strsignal(WTERMSIG(stat)));
+		ft_dprintf(STDERR_FILENO, "pipex: %s\n", ft_strsignal(WTERMSIG(stat)));
 		return (WTERMSIG(stat) | 128);
 	}
 	return (1);
