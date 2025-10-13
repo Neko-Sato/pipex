@@ -6,7 +6,7 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 20:07:01 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/09/12 00:11:21 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/10/14 02:54:48 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,30 +62,29 @@ static char	*_parser(char *s, char **save, int *error)
 	return (start);
 }
 
-static inline int	_internal(t_vector *res, const char *s)
+static inline int	_internal(t_vector *res, const char *s, int *error)
 {
 	char	*copy;
 	char	*save;
 	char	*tmp;
-	int		error;
 
 	copy = ft_strdup(s);
 	if (!copy)
 		return (1);
-	error = 0;
-	tmp = _parser(copy, &save, &error);
+	tmp = _parser(copy, &save, error);
 	while (1)
 	{
-		if (error)
+		if (*error)
 			return (free(copy), 1);
 		if (!tmp)
 			break ;
 		tmp = ft_strdup(tmp);
-		if (!tmp || ft_vector_push_back(res, &tmp))
+		if (!tmp || ft_vector_resize(res, ft_vector_size(res) + 1))
 			return (free(tmp), free(copy), 1);
-		tmp = _parser(NULL, &save, &error);
+		((char **)ft_vector_data(res))[ft_vector_size(res) - 1] = tmp;
+		tmp = _parser(NULL, &save, error);
 	}
-	return (free(copy), ft_vector_push_back(res, &(char *){NULL}));
+	return (free(copy), 0);
 }
 
 static inline void	_release(t_vector *res)
@@ -97,15 +96,25 @@ static inline void	_release(t_vector *res)
 	i = ft_vector_size(res);
 	while (i)
 		free(data[--i]);
-	ft_vector_destroy(res);
+	ft_vector_resize(res, 0);
 }
 
-char	**split_quotes(const char *s)
+char	**split_quotes(const char *s, int *error)
 {
-	t_vector	res;
+	t_vector	tmp;
+	char		**result;
 
-	ft_vector_init(&res, sizeof(char *));
-	if (_internal(&res, s))
-		return (_release(&res), NULL);
-	return (ft_vector_data(&res));
+	ft_vector_init(&tmp, sizeof(char *), NULL);
+	if (_internal(&tmp, s, error))
+		return (_release(&tmp), NULL);
+	result = malloc(sizeof(char *) * (ft_vector_size(&tmp) + 1));
+	if (!result)
+		return (_release(&tmp), NULL);
+	ft_memcpy(result, ft_vector_data(&tmp),
+		sizeof(char *) * ft_vector_size(&tmp));
+	result[ft_vector_size(&tmp)] = NULL;
+	return (result);
 }
+
+
+

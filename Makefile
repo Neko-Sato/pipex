@@ -6,7 +6,7 @@
 #    By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/24 19:05:06 by hshimizu          #+#    #+#              #
-#    Updated: 2025/09/11 23:44:39 by hshimizu         ###   ########.fr        #
+#    Updated: 2025/10/14 02:45:06 by hshimizu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,13 +17,16 @@ NAME_DEV 			:= $(NAME)_dev
 
 SRCS				:= \
 	main.c \
-	pipex.c \
+	init.c \
+	init_cmds.c \
+	init_input.c \
+	init_output.c \
 	here_doc.c \
-	redirect.c \
-	exec.c \
-	ft_strsignal.c \
 	split_quotes.c \
-
+	utils.c \
+	pipex.c \
+	exec.c \
+	redirect.c \
 
 OUTDIR				:= .out
 OBJS				:= $(addprefix $(OUTDIR)/, $(SRCS:.c=.o))
@@ -69,7 +72,7 @@ $(OUTDIR)/%.o: %.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(IDFLAGS) -c $< -o $@
 
-$(NAME_DEV): CFLAGS += $(CFLAGS_OPT)
+$(NAME_DEV): CFLAGS += $(CFLAGS_DEV)
 $(NAME_DEV): $(OBJS_DEV) | libft libftprintf
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LIBS)
 

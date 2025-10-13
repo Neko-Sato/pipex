@@ -1,17 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strsignal.c                                     :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 01:21:23 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/09/11 04:38:17 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/10/10 02:36:26 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include <signal.h>
+#include <libft.h>
 
 static const char *const	g_sys_siglist[] = {
 [SIGHUP] = "Hangup",
@@ -70,4 +71,18 @@ const char	*ft_strsignal(int n)
 	if (tmp)
 		return (tmp);
 	return ("Unknown signal");
+}
+
+const char	*ft_getenv(const char *name, char *const *envp)
+{
+	char *const	*tmp;
+	size_t		len;
+
+	len = ft_strlen(name);
+	tmp = envp;
+	while (*tmp && (ft_strncmp(*tmp, name, len) || (*tmp)[len] != '='))
+		tmp++;
+	if (!*tmp)
+		return (NULL);
+	return (&(*tmp)[len + 1]);
 }
