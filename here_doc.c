@@ -6,7 +6,7 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 23:45:56 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/10/10 03:10:20 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/10/16 18:11:56 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,15 @@
 int	here_doc(t_vector *result, t_istream *is, const char *delimiter,
 	const char *prompt)
 {
-	size_t	delimiter_len;
-	char	*line;
-	size_t	n;
-	ssize_t	size;
-	size_t	pos;
+	const size_t	delimiter_len = ft_strlen(delimiter);
+	char			*line;
+	size_t			n;
+	ssize_t			size;
+	size_t			pos;
 
 	ft_vector_resize(result, 0);
-	delimiter_len = ft_strlen(delimiter);
+	line = NULL;
+	n = 0;
 	while (1)
 	{
 		if (prompt)
@@ -39,9 +40,8 @@ int	here_doc(t_vector *result, t_istream *is, const char *delimiter,
 			break ;
 		pos = ft_vector_size(result);
 		if (ft_vector_resize(result, pos + size))
-			return (1);
+			return (free(line), 1);
 		ft_memcpy(&((char *)ft_vector_data(result))[pos], line, size);
 	}
-	free(line);
-	return (0);
+	return (free(line), 0);
 }
