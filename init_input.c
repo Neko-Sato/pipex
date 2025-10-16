@@ -6,7 +6,7 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 22:36:26 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/10/14 02:38:30 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/10/16 17:44:58 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,12 @@ static inline int	_here_doc(t_vector *document, const char *delimiter,
 		char *const *envp)
 {
 	int			fd;
+	char		buf[1024];
 	t_istream	is;
 
 	fd = STDIN_FILENO;
-	if (ft_istream_init(&is, ft__read_fd, &fd))
+	if (ft_istream_init(&is, &(t_istream_init){
+			buf, sizeof(buf), ft__read_fd, &fd}))
 	{
 		ft_dprintf(STDERR_FILENO, "%s\n", strerror(errno));
 		return (1);
